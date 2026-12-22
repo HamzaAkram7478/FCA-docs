@@ -1,4 +1,4 @@
-# 8. Testing and failover
+# 8. Testing and fail-over
 
 Run these from Azure Cloud Shell (Bash).
 
@@ -18,13 +18,13 @@ Expect `SSL certificate verify ok` and an `HTTP/... 200`.
 for i in $(seq 1 10); do curl -s -o /dev/null -D - https://api.bnodeapp.linkpc.net/ | grep -i x-served-by; sleep 1; done
 ```
 
-Both VM hostnames appear.
+Both virtual machines host-names appear.
 
-![Both VMs answering](../images/20-load-balancing.png)
+![Both virtual machines answering](../images/20-load-balancing.png)
 
-## 8.3 Failover
+## 8.3 Fail-over
 
-Stop nginx on one VM, wait for the health probe, and test again:
+Stop nginx on one virtual machine, wait for the health probe, and test again:
 
 ```bash
 az vm run-command invoke -g fca-rg -n app-vm-a --command-id RunShellScript \
@@ -40,9 +40,9 @@ az vm run-command invoke -g fca-rg -n app-vm-a --command-id RunShellScript \
   --scripts "systemctl start nginx" --query "value[0].message" -o tsv
 ```
 
-![Failover: only app-vm-b answers](../images/21-failover.png)
+![Fail-over: only app-vm-b answers](../images/21-failover.png)
 
-## 8.4 Service status on both VMs
+## 8.4 Service status on both virtual machines
 
 ```bash
 for VM in app-vm-a app-vm-b; do

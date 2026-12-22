@@ -1,6 +1,6 @@
 # First Cloud App (FCA): a two-tier app on Azure with HTTPS and load balancing
 
-A hands-on cloud learning project. A React front end on **Azure Static Web Apps** talks over **HTTPS** to an Express back end running on **two Azure virtual machines** behind an **Azure Load Balancer**, with a Postgres database on a third VM.
+A hands-on cloud learning project. A React front end on **Azure Static Web Apps** talks over **HTTPS** to an Express back end running on **two Azure virtual machines** behind an **Azure Load Balancer**, with a Postgres database on a third virtual machines.
 
 > Learning project. The live resources have been shut down or may be shut down at any time. All secrets, subscription IDs and private details have been removed from this repository.
 
@@ -22,11 +22,11 @@ flowchart LR
 | Layer | Technology |
 |---|---|
 | Front end | React (Vite) on Azure Static Web Apps, deployed by GitHub Actions |
-| Back end | Node.js + Express, run as a systemd service on two Ubuntu 22.04 VMs |
+| Back end | Node.js + Express, run as a systemd service on two Ubuntu 22.04 virtual machines |
 | TLS | nginx reverse proxy on each VM, Let's Encrypt certificate (DNS challenge) |
 | DNS | Free domain from DNSExit (`api.bnodeapp.linkpc.net`) |
 | Load balancing | Azure Standard Load Balancer (TCP 443, health probe, outbound rule) |
-| Database | Postgres in Docker on a separate VM, reachable only from the app subnet |
+| Database | Postgres in Docker on a separate virtual machine, reachable only from the app sub-net |
 | Region | West US 2, resource group `fca-rg` |
 
 ## Table of contents
@@ -44,16 +44,16 @@ flowchart LR
 
 ## Related repositories
 
-- Front end: `https://github.com/<YOUR-GITHUB-USERNAME>/FCA-front-end`
-- Back end: `https://github.com/<YOUR-GITHUB-USERNAME>/FCA-back-end`
+- Front end: `https://github.com/<hamzaakram7478>/FCA-front-end`
+- Back end: `https://github.com/<hamzaakram7478>/FCA-back-end`
 
 ## What I learned
 
 - Why a front end served over HTTPS cannot call a plain-HTTP back end (mixed content), and how TLS termination, DNS names and CORS fit together.
-- Azure Load Balancer works at layer 4: it passes TLS through, so each VM terminates HTTPS itself.
-- Removing public IPs from VMs also removes their outbound internet access unless an outbound rule or NAT gateway is added.
-- With several VMs behind one name, the Let's Encrypt DNS challenge is simpler than the HTTP challenge.
-- Health probes, NSG rules and load balancing rules must all agree on the port.
+- Azure Load Balancer works at layer 4: it passes TLS through, so each virtual machines terminates HTTPS itself.
+- Removing public IPs from virtual machines also removes their outbound internet access unless an outbound rule or NAT gateway is added.
+- With several virtual machines behind one name, the Let's Encrypt DNS challenge is simpler than the HTTP challenge.
+- Health probes, network security group rules and load balancing rules must all agree on the port.
 
 ## Licence
 

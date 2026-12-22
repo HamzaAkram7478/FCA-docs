@@ -5,7 +5,6 @@ Place the screenshots here with these names (the documentation pages link to the
 | File | Shows | Page |
 |---|---|---|
 | 01-resource-group.png | `fca-rg` resource list | 1 |
-| 02-vnet-subnets.png | Virtual network and subnets | 1 |
 | 03-vm-list.png | `db-vm`, `app-vm-a`, `app-vm-b` | 1 |
 | 04-nsg-rules.png | App NSG inbound rules | 1 |
 | 05-lb-frontend.png | Load balancer frontend IP (blur the IP) | 4 |
@@ -14,7 +13,6 @@ Place the screenshots here with these names (the documentation pages link to the
 | 08-lb-rule-443.png | Load balancing rule | 4 |
 | 09-lb-outbound-rule.png | Outbound rule | 4 |
 | 10-dns-a-record.png | DNSExit A record | 5 |
-| 11-certbot-success.png | Certificate issued | 5 |
 | 12-nginx-status.png | `nginx -t` and service status | 6 |
 | 13-openssl-certificate.png | Subject, issuer, dates | 6 |
 | 14-github-actions-green.png | Green workflow run | 7 |

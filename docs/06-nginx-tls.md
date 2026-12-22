@@ -1,10 +1,10 @@
-# 6. nginx with TLS on each VM
+# 6. nginx with TLS on each virtual machine
 
 ## Goal
 
-Terminate HTTPS on each app VM and forward plain HTTP to Express on `127.0.0.1:3000`.
+Terminate HTTPS on each app virtual machine and forward plain HTTP to Express on `127.0.0.1:3000`.
 
-## Steps (run on both VMs)
+## Steps (run on both virtual machines)
 
 1. Install nginx:
 
@@ -28,7 +28,7 @@ Terminate HTTPS on each app VM and forward plain HTTP to Express on `127.0.0.1:3
 ## What the config does
 
 - Listens on 443 with the Let's Encrypt certificate.
-- Adds an `X-Served-By` header with the VM's hostname, which makes load balancing visible in tests.
+- Adds an `X-Served-By` header with the virtual machine's host-name, which makes load balancing visible in tests.
 - Proxies everything to Express and passes `X-Forwarded-*` headers.
 - Does **not** add CORS headers, because Express handles CORS (page 7).
 

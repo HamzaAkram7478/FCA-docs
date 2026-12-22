@@ -2,7 +2,7 @@
 
 React (Vite) front end for the First Cloud App learning project, deployed to **Azure Static Web Apps** with GitHub Actions.
 
-It calls a back-end API over HTTPS. The full story (network, load balancer, DNS, TLS, CORS) is documented in **[FCA-docs](https://github.com/<YOUR-GITHUB-USERNAME>/FCA-docs)**.
+It calls a back-end API over HTTPS. The full story (network, load balancer, DNS, TLS, CORS) is documented in **[FCA-docs](https://github.com/<hamzaakram7478>/FCA-docs)**.
 
 ## Run locally
 

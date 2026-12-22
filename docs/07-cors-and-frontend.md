@@ -18,7 +18,7 @@ to
 app.use(cors({ origin: 'https://black-sky-0df43e31e.3.azurestaticapps.net' }));
 ```
 
-Make the change in the repository, commit it, and update both VMs, then:
+Make the change in the repository, commit it, and update both virtual machines, then:
 
 ```bash
 systemctl restart FCA-back-end

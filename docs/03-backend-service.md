@@ -2,13 +2,13 @@
 
 ## Goal
 
-Run the Express app on both app VMs as a service that starts at boot and restarts on failure.
+Run the Express app on both app virtual machines as a service that starts at boot and restarts on failure.
 
 ## What was built
 
 - Code in `/opt/FCA-back-end`, started with `node index.js` as the user `FCA`.
-- Managed by **systemd** as `FCA-back-end.service`. No pm2 or Docker is used on the app VMs, only Node.js and npm.
-- Express listens on port **3000** on the VM. It is reached through nginx (see page 6), not directly from the internet.
+- Managed by **systemd** as `FCA-back-end.service`. No pm2 or Docker is used on the app virtual machines, only Node.js and npm.
+- Express listens on port **3000** on the virtual machine. It is reached through nginx (see page 6), not directly from the internet.
 
 ## Useful commands
 

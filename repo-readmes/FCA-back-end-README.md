@@ -30,7 +30,7 @@ app.use(cors({ origin: 'https://black-sky-0df43e31e.3.azurestaticapps.net' }));
 
 ## Deployment
 
-On each VM the app runs as a systemd service (`FCA-back-end`) behind nginx, which terminates HTTPS. See the docs repository for the nginx and service configuration.
+On each virtual machine the app runs as a systemd service (`FCA-back-end`) behind nginx, which terminates HTTPS. See the docs repository for the nginx and service configuration.
 
 ## Status
 

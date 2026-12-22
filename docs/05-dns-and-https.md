@@ -2,11 +2,11 @@
 
 ## Goal
 
-Give the load balancer a real hostname and a trusted certificate, so a front end served over HTTPS can call it.
+Give the load balancer a real host-name and a trusted certificate, so a front end served over HTTPS can call it.
 
 ## Why
 
-Browsers block an HTTPS page from calling a plain-HTTP API (mixed content). Public certificates are not issued for bare IP addresses, so the back end needs a hostname with a certificate.
+Browsers block an HTTPS page from calling a plain-HTTP API (mixed content). Public certificates are not issued for bare IP addresses, so the back end needs a host-name with a certificate.
 
 ## Steps
 
@@ -22,7 +22,7 @@ nslookup api.bnodeapp.linkpc.net
 
 ### 5.2 Certificate with the DNS challenge
 
-With two VMs behind one name, the HTTP challenge is unreliable because the validation request lands on only one VM. The **DNS challenge** avoids this. Run in Azure Cloud Shell (Bash):
+With two virtual machines behind one name, the HTTP challenge is unreliable because the validation request lands on only one virtual machine. The **DNS challenge** avoids this. Run in Azure Cloud Shell (Bash):
 
 ```bash
 python3 -m venv ~/le/venv
@@ -33,13 +33,12 @@ python3 -m venv ~/le/venv
   --agree-tos -m <your-email> --no-eff-email
 ```
 
-Certbot prints a TXT record name (`_acme-challenge.api...`) and a value. Add it in DNSExit, check it is visible with `https://dns.google/resolve?name=_acme-challenge.api.bnodeapp.linkpc.net&type=TXT`, then press Enter in Cloud Shell.
+Cert-bot prints a TXT record name (`_acme-challenge.api...`) and a value. Add it in DNSExit, check it is visible with `https://dns.google/resolve?name=_acme-challenge.api.bnodeapp.linkpc.net&type=TXT`, then press Enter in Cloud Shell.
 
-![Certificate issued](../images/11-certbot-success.png)
 
 ### 5.3 Copy the certificate to both VMs
 
-The certificate and key are pushed to `/etc/ssl/fca/` on each VM with `az vm run-command invoke`. The private key file has permissions `600`. **The private key is never shown or committed.**
+The certificate and key are pushed to `/etc/ssl/fca/` on each virtual machine with `az vm run-command invoke`. The private key file has permissions `600`. **The private key is never shown or committed.**
 
 ## Notes
 
