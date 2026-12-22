@@ -24,7 +24,7 @@ Pushing to the main branch triggers `.github/workflows/azure-static-web-apps-*.y
 
 ## Status
 
-Learning project. The Azure resources may no longer be running.
+Learning project. The Azure resources have been deleted, so the live URLs no longer work.
 
 ## Licence
 

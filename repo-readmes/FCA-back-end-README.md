@@ -2,7 +2,7 @@
 
 Node.js + Express API for the First Cloud App learning project. It runs on two Azure VMs behind a load balancer and uses Postgres.
 
-The full story (network, load balancer, DNS, TLS, CORS, failover tests) is documented in **[FCA-docs](https://github.com/<YOUR-GITHUB-USERNAME>/FCA-docs)**.
+The full story (network, load balancer, DNS, TLS, CORS, failover tests) is documented in **[FCA-docs](https://github.com/hamzaakram7478/FCA-docs)**.
 
 ## Run locally
 
@@ -34,7 +34,7 @@ On each virtual machine the app runs as a systemd service (`FCA-back-end`) behin
 
 ## Status
 
-Learning project. The Azure resources may no longer be running.
+Learning project. The Azure resources have been deleted, so the live URLs no longer work.
 
 ## Licence
 

@@ -2,7 +2,7 @@
 
 A hands-on cloud learning project. A React front end on **Azure Static Web Apps** talks over **HTTPS** to an Express back end running on **two Azure virtual machines** behind an **Azure Load Balancer**, with a Postgres database on a third virtual machines.
 
-> Learning project. The live resources have been shut down or may be shut down at any time. All secrets, subscription IDs and private details have been removed from this repository.
+> Learning project. The Azure resources have been deleted, so the live URLs no longer work. All secrets, subscription IDs and private details have been removed from this repository.
 
 ## Architecture
 
