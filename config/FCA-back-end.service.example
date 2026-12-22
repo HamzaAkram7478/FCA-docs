@@ -1,0 +1,16 @@
+# Example only: /etc/systemd/system/FCA-back-end.service
+# Your VM's file may differ. Do not put secrets in this file.
+[Unit]
+Description=FCA-back-end
+After=network.target
+
+[Service]
+Type=simple
+User=FCA
+WorkingDirectory=/opt/FCA-back-end
+EnvironmentFile=/opt/FCA-back-end/.env
+ExecStart=/usr/bin/node index.js
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
